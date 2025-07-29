@@ -3,8 +3,11 @@ import cors from "cors";
 import morgan from "morgan";
 import eventsRouter from "./routes/events.router.js";
 import { errorHandler, notFound } from "./middlewares/errors.middleware.js";
+import { connectDB } from "./config/db.js";
 
 const app = express();
+
+connectDB();
 
 app.use(json());
 app.use(urlencoded());
