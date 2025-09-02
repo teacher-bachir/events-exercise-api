@@ -13,7 +13,7 @@ export const getAllEvents = async (req, res, next) => {
 
 export const addEvent = async (req, res, next) => {
     try {
-        const event = new Event(req.body);
+        const event = new Event({ title: req.body.title, start: new Date(req.body.start), end: new Date(req.body.end) });
         await event.save();
         return res.status(201).json(event);
     } catch (error) {
