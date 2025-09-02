@@ -4,6 +4,12 @@ import morgan from "morgan";
 import eventsRouter from "./routes/events.router.js";
 import { errorHandler, notFound } from "./middlewares/errors.middleware.js";
 import { connectDB } from "./config/db.js";
+import { config } from "dotenv";
+
+config();
+
+console.log(process.env.DB_URI);
+
 
 const app = express();
 
